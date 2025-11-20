@@ -1,12 +1,15 @@
 import express from 'express';
 import { promises as fs } from "fs";
 
+
 // CREAR UNA APP DE EXPRESS
 const app = express();
 const PORT = 8080;
 
 // PERMITIR LECTURA DE JSON
 app.use(express.json());
+app.use(express.urlencoded({ extended: true}));
+
 
 // RUTAS DE ARCHIVOS JSON
 const PRODUCTS_FILE = "./products.json";
@@ -55,7 +58,8 @@ app.get('/api/products/:pid', async (req, res) => {
 
 // CREAR PRODUCTO NUEVO
 app.post('/api/products', async (req, res) => {
-    const { title, description, code, price, status, stock, category, thumbnails } = req.body;
+     const { title, description, code, price, status, stock, category, thumbnails } = req.body;
+   
 
     if (!title || !description || !code || !price || !stock || !category) {
         return res.status(400).json({ error: "Faltan campos obligatorios" });
@@ -73,7 +77,7 @@ app.post('/api/products', async (req, res) => {
         status: status ?? true,
         stock,
         category,
-    
+        thumbnails: thumbnails || []
     };
 
     productos.push(nuevo);
