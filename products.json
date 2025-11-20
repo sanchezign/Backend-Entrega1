@@ -1,0 +1,9 @@
+{
+  "title": "Teclado",
+  "description": "Mecanico",
+  "code": "ABC123",
+  "price": 1500,
+  "stock": 10,
+  "category": "Electrónica",
+  "thumbnails": []
+}
